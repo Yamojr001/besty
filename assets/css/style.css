@@ -1,0 +1,218 @@
+/* =====================================================================
+   FUD Fire Service ODRMS — custom theme layered on top of Bootstrap 5
+   Palette: deep fire red, warm orange accent, clean greys/white.
+   ===================================================================== */
+
+:root {
+  --fs-red: #b21f1f;        /* deep fire red (primary) */
+  --fs-red-dark: #8a1414;
+  --fs-orange: #f26722;     /* warm accent */
+  --fs-orange-soft: #fff2e9;
+  --fs-ink: #1f2933;        /* near-black text */
+  --fs-grey: #5b6570;
+  --fs-bg: #f4f6f8;         /* clean grey background */
+  --fs-line: #e2e6ea;
+  --fs-white: #ffffff;
+
+  --fs-pending: #d63939;
+  --fs-progress: #f59f00;
+  --fs-resolved: #2f9e44;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--fs-ink);
+  background-color: var(--fs-bg);
+}
+
+h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -0.01em; }
+a { color: var(--fs-red); }
+a:hover { color: var(--fs-red-dark); }
+
+/* ---------- Top emergency bar ---------- */
+.emergency-bar {
+  background: var(--fs-ink);
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 6px 0;
+}
+.emergency-bar i { color: var(--fs-orange); }
+
+/* ---------- Navbar ---------- */
+.odrms-navbar {
+  background: var(--fs-red);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+.odrms-navbar .brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  background: var(--fs-white);
+  color: var(--fs-red);
+  border-radius: 10px;
+  font-size: 1.2rem;
+}
+.odrms-navbar .brand-text { font-weight: 700; line-height: 1; color: #fff; }
+.odrms-navbar .brand-text small { display: block; font-size: 0.65rem; opacity: 0.85; letter-spacing: 0.15em; }
+.odrms-navbar .nav-link { color: rgba(255,255,255,0.85); font-weight: 500; }
+.odrms-navbar .nav-link:hover,
+.odrms-navbar .nav-link.active { color: #fff; }
+
+.btn-report {
+  background: var(--fs-orange);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+.btn-report:hover { background: #d9541a; color: #fff; }
+
+/* ---------- Generic button overrides ---------- */
+.btn-fs {
+  background: var(--fs-red);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+}
+.btn-fs:hover { background: var(--fs-red-dark); color: #fff; }
+.btn-outline-fs { border: 1.5px solid var(--fs-red); color: var(--fs-red); font-weight: 600; }
+.btn-outline-fs:hover { background: var(--fs-red); color: #fff; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  color: #fff;
+  background:
+    linear-gradient(rgba(30,15,10,0.78), rgba(120,20,20,0.82)),
+    url("https://images.unsplash.com/photo-1599171571332-6b1f2f5f7f4a?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+  padding: 5rem 0;
+}
+.hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.hero .lead { max-width: 620px; opacity: 0.95; }
+.hero .btn { padding: 12px 22px; font-size: 1.05rem; }
+
+/* ---------- Stat cards ---------- */
+.stat-card {
+  background: var(--fs-white);
+  border: 1px solid var(--fs-line);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  height: 100%;
+}
+.stat-card .stat-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: #fff; margin-bottom: 0.75rem;
+}
+.stat-card .stat-value { font-size: 2rem; font-weight: 800; line-height: 1; }
+.stat-card .stat-label { color: var(--fs-grey); font-size: 0.9rem; }
+.icon-red { background: var(--fs-pending); }
+.icon-orange { background: var(--fs-progress); }
+.icon-green { background: var(--fs-resolved); }
+.icon-ink { background: var(--fs-ink); }
+
+/* ---------- Cards / sections ---------- */
+.section { padding: 4rem 0; }
+.card-fs {
+  background: #fff;
+  border: 1px solid var(--fs-line);
+  border-radius: 14px;
+}
+.card-fs .card-header {
+  background: #fff;
+  border-bottom: 1px solid var(--fs-line);
+  font-weight: 700;
+}
+
+/* ---------- Status badges ---------- */
+.badge-status {
+  font-weight: 600;
+  padding: 0.4em 0.7em;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+.badge-pending  { background: rgba(214,57,57,0.12); color: var(--fs-pending); }
+.badge-progress { background: rgba(245,159,0,0.15); color: #b6790a; }
+.badge-resolved { background: rgba(47,158,68,0.14); color: var(--fs-resolved); }
+
+/* ---------- Image preview grid ---------- */
+.preview-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.preview-grid .thumb {
+  width: 96px; height: 96px; object-fit: cover;
+  border-radius: 10px; border: 1px solid var(--fs-line);
+}
+
+/* ---------- Feature cards ---------- */
+.feature-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  background: var(--fs-orange-soft); color: var(--fs-orange);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1rem;
+}
+
+/* ---------- Footer ---------- */
+.odrms-footer {
+  background: var(--fs-ink);
+  color: #cdd3da;
+  padding: 3rem 0 1.5rem;
+  margin-top: 3rem;
+}
+.odrms-footer h5, .odrms-footer h6 { color: #fff; }
+.odrms-footer i { color: var(--fs-orange); }
+.footer-links a { color: #cdd3da; text-decoration: none; }
+.footer-links a:hover { color: #fff; }
+.footer-links li { margin-bottom: 0.4rem; }
+.footer-divider { border-color: rgba(255,255,255,0.12); margin: 2rem 0 1rem; }
+
+/* =====================================================================
+   ADMIN AREA
+   ===================================================================== */
+.admin-body { background: var(--fs-bg); }
+.admin-sidebar {
+  background: var(--fs-ink);
+  color: #cdd3da;
+  min-height: 100vh;
+  width: 250px;
+}
+.admin-sidebar .brand {
+  color: #fff; font-weight: 700; padding: 1.25rem 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.admin-sidebar .nav-link {
+  color: #cdd3da; padding: 0.7rem 1.25rem; border-radius: 8px; margin: 2px 10px;
+}
+.admin-sidebar .nav-link:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.admin-sidebar .nav-link.active { background: var(--fs-red); color: #fff; }
+
+.admin-topbar {
+  background: #fff; border-bottom: 1px solid var(--fs-line);
+  padding: 0.75rem 1.5rem;
+}
+
+.login-wrap {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--fs-red-dark), var(--fs-ink));
+  padding: 1.5rem;
+}
+.login-card {
+  background: #fff; border-radius: 16px; width: 100%; max-width: 420px;
+  padding: 2.25rem; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+.login-card .brand-badge {
+  width: 56px; height: 56px; border-radius: 14px; background: var(--fs-red);
+  color: #fff; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; margin-bottom: 1rem;
+}
+
+/* Table tweaks */
+.table thead th { color: var(--fs-grey); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.table-hover tbody tr { cursor: pointer; }
+
+/* Print-friendly report */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
